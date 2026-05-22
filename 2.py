@@ -335,6 +335,8 @@ elif page == "Mutual Fund Analyzer":
                 2
             )
 
+            # ADVANCED ANALYTICS
+
             first_nav = nav_data["nav"].iloc[0]
 
             growth_percent = round(
@@ -342,8 +344,25 @@ elif page == "Mutual Fund Analyzer":
                 2
             )
 
+            daily_returns = nav_data["nav"].pct_change()
+
             volatility = round(
-                nav_data["nav"].pct_change().std() * 100,
+                daily_returns.std() * 100,
+                2
+            )
+
+            max_drawdown = round(
+                ((nav_data["nav"] / nav_data["nav"].cummax()) - 1).min() * 100,
+                2
+            )
+
+            momentum = round(
+                nav_data["nav"].tail(30).pct_change().mean() * 100,
+                2
+            )
+
+            consistency = round(
+                (1 / (daily_returns.std() + 0.0001)) * 10,
                 2
             )
 
@@ -399,9 +418,9 @@ elif page == "Mutual Fund Analyzer":
 
             ai_prompt = f"""
 
-You are a professional mutual fund analyst.
+You are an advanced professional mutual fund analyst.
 
-Analyze this mutual fund professionally.
+Analyze this mutual fund realistically.
 
 Fund Name:
 {fund_name}
@@ -415,14 +434,25 @@ Growth Percentage:
 Volatility:
 {volatility}%
 
-Provide:
-1. Risk analysis
-2. Growth quality
-3. Investor suitability
-4. Portfolio role
-5. Long-term outlook
+Maximum Drawdown:
+{max_drawdown}%
 
-Keep response realistic and professional.
+Momentum:
+{momentum}%
+
+Consistency Score:
+{consistency}
+
+Provide:
+1. Risk profile
+2. Growth quality
+3. Momentum interpretation
+4. Stability analysis
+5. Investor suitability
+6. Long-term outlook
+7. Hidden strengths or weaknesses
+
+Keep it professional, realistic and data-driven.
 """
 
             try:
@@ -450,7 +480,8 @@ Keep response realistic and professional.
             st.error(
                 "Unable to load fund data."
             )
-            # FUND COMPARISON
+
+# FUND COMPARISON
 elif page == "Fund Comparison":
 
     st.subheader("⚔️ Real Mutual Fund Comparison")
@@ -632,4 +663,3 @@ Keep it realistic and professional.
             st.error(
                 "Comparison failed."
             )
-            

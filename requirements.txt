@@ -1,7 +1,7 @@
-requirements.txt
-streamlit
-pandas
-plotly
-yfinance
-requests
-google-generativeai
+streamlit==1.37.1
+pandas==2.2.2
+plotly==5.22.0
+yfinance==0.2.54
+requests==2.32.3
+google-generativeai==0.8.5
+numpy==1.26.4
